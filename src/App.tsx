@@ -1,10 +1,20 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { OdeskProvider } from './context/OdeskContext';
+import { ToastContainer } from './components/ui/ToastContainer';
+import { LandingPage } from './pages/LandingPage';
+import { LoginPage } from './pages/LoginPage';
+
 export function App() {
   return (
-    <main className="min-h-screen bg-[#FAFAFA] text-[#171717] flex items-center justify-center p-6">
-      <div className="text-center space-y-2">
-        <h1 className="text-xl font-medium tracking-tight">O-Desk</h1>
-        <p className="text-sm text-[#525252]">Gestão de manutenção institucional</p>
-      </div>
-    </main>
+    <OdeskProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+        <ToastContainer />
+      </BrowserRouter>
+    </OdeskProvider>
   );
 }
