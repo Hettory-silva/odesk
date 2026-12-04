@@ -59,4 +59,22 @@ describe('AppShell e DashboardPage', () => {
     await user.click(screen.getByRole('button', { name: /Confirmar restauração/i }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
+
+  test('permite recolher e expandir a barra lateral desktop com animação', async () => {
+    const user = userEvent.setup();
+    renderDashboardApp(1);
+
+    const toggle = screen.getByRole('button', { name: /Recolher barra lateral/i });
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+
+    await user.click(toggle);
+    const expandBtn = screen.getByRole('button', { name: /Expandir barra lateral/i });
+    expect(expandBtn).toHaveAttribute('aria-expanded', 'false');
+
+    await user.click(expandBtn);
+    expect(screen.getByRole('button', { name: /Recolher barra lateral/i })).toHaveAttribute(
+      'aria-expanded',
+      'true'
+    );
+  });
 });

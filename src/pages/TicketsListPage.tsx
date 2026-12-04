@@ -225,12 +225,13 @@ export function TicketsListPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-black/[0.06] text-sm">
-            {filteredTickets.map((ticket) => {
+            {filteredTickets.map((ticket, idx) => {
               const allowDelete = canDeleteTicket(currentUser, ticket);
               return (
                 <tr
                   key={ticket.id}
-                  className="hover:bg-[#FAFAFA] transition-colors duration-150"
+                  style={{ ['--stagger-i' as string]: Math.min(idx, 7) }}
+                  className="odesk-row-enter hover:bg-[#F4F4F5]/75 transition-colors duration-150"
                 >
                   <td className="py-3.5 px-4 align-middle whitespace-nowrap">
                     <ProtocolCode id={ticket.id} />

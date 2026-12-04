@@ -37,18 +37,18 @@
   [role="button"] {
     cursor: pointer;
     transition-property: color, background-color, border-color, opacity, transform;
-    transition-duration: 150ms;
+    transition-duration: 180ms;
     transition-timing-function: var(--ease-standard);
   }
 
   button:not(:disabled):active,
   [role="button"]:active {
-    transform: scale(0.98);
+    transform: scale(0.975);
   }
 
   a {
-    transition-property: color, background-color, border-color, opacity;
-    transition-duration: 150ms;
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: 180ms;
     transition-timing-function: var(--ease-standard);
   }
 
@@ -56,7 +56,7 @@
   select,
   textarea {
     transition-property: color, background-color, border-color, box-shadow;
-    transition-duration: 150ms;
+    transition-duration: 180ms;
     transition-timing-function: var(--ease-standard);
   }
 }
@@ -68,7 +68,7 @@
 @keyframes odesk-page-enter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -79,7 +79,7 @@
 @keyframes odesk-stagger-enter {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -90,9 +90,11 @@
 @keyframes odesk-bar-enter {
   from {
     transform: scaleX(0);
+    opacity: 0.4;
   }
   to {
     transform: scaleX(1);
+    opacity: 1;
   }
 }
 
@@ -108,7 +110,7 @@
 @keyframes odesk-modal-enter {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.985);
+    transform: translateY(12px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -116,10 +118,10 @@
   }
 }
 
-@keyframes odesk-drawer-enter {
+@keyframes odesk-toast-enter {
   from {
     opacity: 0;
-    transform: translateX(-16px);
+    transform: translateX(16px);
   }
   to {
     opacity: 1;
@@ -127,61 +129,67 @@
   }
 }
 
-@keyframes odesk-toast-enter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes odesk-row-enter {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateX(-8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
   }
 }
 
 .odesk-page-enter {
-  animation: odesk-page-enter 280ms var(--ease-standard) both;
+  animation: odesk-page-enter 380ms var(--ease-standard) both;
 }
 
 .odesk-stagger {
-  animation: odesk-stagger-enter 300ms var(--ease-standard) both;
-  animation-delay: calc(var(--stagger-i, 0) * 45ms);
+  animation: odesk-stagger-enter 420ms var(--ease-standard) both;
+  animation-delay: calc(var(--stagger-i, 0) * 60ms);
 }
 
 .odesk-bar-enter {
   transform-origin: left center;
-  animation: odesk-bar-enter 420ms var(--ease-standard) both;
-  animation-delay: calc(var(--stagger-i, 0) * 55ms);
+  animation: odesk-bar-enter 720ms var(--ease-standard) both;
+  animation-delay: calc(var(--stagger-i, 0) * 110ms);
 }
 
 .odesk-modal-backdrop {
-  animation: odesk-backdrop-enter 160ms var(--ease-standard) both;
+  animation: odesk-backdrop-enter 200ms var(--ease-standard) both;
 }
 
 .odesk-modal-panel {
-  animation: odesk-modal-enter 190ms var(--ease-standard) both;
-}
-
-.odesk-drawer-panel {
-  animation: odesk-drawer-enter 220ms var(--ease-standard) both;
+  animation: odesk-modal-enter 240ms var(--ease-standard) both;
 }
 
 .odesk-toast-enter {
-  animation: odesk-toast-enter 200ms var(--ease-standard) both;
+  animation: odesk-toast-enter 260ms var(--ease-standard) both;
 }
 
 .odesk-row-enter {
-  animation: odesk-row-enter 220ms var(--ease-standard) both;
+  animation: odesk-row-enter 300ms var(--ease-standard) both;
+  animation-delay: calc(var(--stagger-i, 0) * 32ms);
+}
+
+.odesk-sidebar-shell {
+  transition: width 320ms var(--ease-standard);
+}
+
+.odesk-sidebar-label {
+  transition: opacity 220ms var(--ease-standard), transform 260ms var(--ease-standard), max-width 320ms var(--ease-standard);
+}
+
+.odesk-sidebar-pill {
+  transition: transform 320ms var(--ease-standard), height 240ms var(--ease-standard), opacity 200ms var(--ease-standard);
+}
+
+.odesk-drawer-backdrop {
+  transition: opacity 300ms var(--ease-standard);
+}
+
+.odesk-drawer-panel {
+  transition: transform 340ms var(--ease-standard);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -194,12 +202,16 @@
   .odesk-bar-enter,
   .odesk-modal-backdrop,
   .odesk-modal-panel,
-  .odesk-drawer-panel,
   .odesk-toast-enter,
   .odesk-row-enter {
     animation: none;
   }
 
+  .odesk-sidebar-shell,
+  .odesk-sidebar-label,
+  .odesk-sidebar-pill,
+  .odesk-drawer-backdrop,
+  .odesk-drawer-panel,
   button,
   [role="button"],
   a,

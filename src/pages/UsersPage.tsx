@@ -213,12 +213,16 @@ export function UsersPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-black/[0.06] text-sm">
-            {filteredUsers.map((u) => {
+            {filteredUsers.map((u, idx) => {
               const fullName = `${u.nome} ${u.sobrenome}`;
               const allowEdit = canEditUser(currentUser, u.id);
               const allowDelete = isAdmin && currentUser?.id !== u.id;
               return (
-                <tr key={u.id} className="hover:bg-[#FAFAFA] transition-colors duration-150">
+                <tr
+                  key={u.id}
+                  style={{ ['--stagger-i' as string]: Math.min(idx, 7) }}
+                  className="odesk-row-enter hover:bg-[#F4F4F5]/75 transition-colors duration-150"
+                >
                   <td className="py-3.5 px-4 align-middle whitespace-nowrap">
                     <div className="flex items-center gap-3">
                       <Avatar nome={u.nome} sobrenome={u.sobrenome} avatar={u.avatar} size="sm" />
