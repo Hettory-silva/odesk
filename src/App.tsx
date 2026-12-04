@@ -6,6 +6,9 @@ import { AppShell } from './components/layout/AppShell';
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { TicketsListPage } from './pages/TicketsListPage';
+import { NewTicketPage } from './pages/NewTicketPage';
+import { TicketDetailPage } from './pages/TicketDetailPage';
 
 export function App() {
   return (
@@ -17,6 +20,9 @@ export function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<AppShell />}>
               <Route path="/app/dashboard" element={<DashboardPage />} />
+              <Route path="/app/chamados" element={<TicketsListPage />} />
+              <Route path="/app/chamados/novo" element={<NewTicketPage />} />
+              <Route path="/app/chamados/:id" element={<TicketDetailPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
