@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
-import { Eye, Pencil, Plus, Search, Trash2, Upload } from 'lucide-react';
+import { ChevronDown, Eye, Pencil, Plus, Search, Trash2, Upload } from 'lucide-react';
 import { useOdesk } from '../context/OdeskContext';
 import { canEditUser, canManageUsers } from '../store/domain';
 import type { User, UserRole } from '../types/odesk';
@@ -185,18 +185,23 @@ export function UsersPage() {
             className="w-full h-9 pl-9 pr-3 rounded-lg bg-[#FAFAFA] border border-black/[0.1] text-sm text-[#171717] placeholder:text-[#737373] focus:bg-white focus:outline-none focus:border-[#1D35B3]"
           />
         </div>
-        <div className="sm:col-span-4">
+        <div className="sm:col-span-4 relative">
           <select
             aria-label="Filtrar por perfil"
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
-            className="w-full h-9 px-3 rounded-lg bg-[#FAFAFA] border border-black/[0.1] text-sm text-[#171717] focus:bg-white focus:outline-none focus:border-[#1D35B3]"
+            className="w-full h-9 pl-3 pr-8 rounded-lg appearance-none bg-[#FAFAFA] border border-black/[0.1] text-sm text-[#171717] focus:bg-white focus:outline-none focus:border-[#1D35B3]"
           >
             <option value="">Todos os perfis</option>
             <option value="9">Admin</option>
             <option value="8">Responsável</option>
             <option value="1">Usuário</option>
           </select>
+          <ChevronDown
+            size={15}
+            strokeWidth={1.5}
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#737373] pointer-events-none"
+          />
         </div>
       </div>
 

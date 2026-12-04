@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Eye, Plus, Search, Trash2 } from 'lucide-react';
+import { ChevronDown, Eye, Plus, Search, Trash2 } from 'lucide-react';
 import { useOdesk } from '../context/OdeskContext';
 import { canDeleteTicket } from '../store/domain';
 import type { Prioridade, StatusId } from '../types/odesk';
@@ -114,8 +114,8 @@ export function TicketsListPage() {
 
       {/* Filters */}
       <div className="rounded-xl bg-white border border-black/[0.08] p-4 space-y-3">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
-          <div className="md:col-span-5 relative">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-3 items-center">
+          <div className="xl:col-span-5 relative">
             <Search
               size={16}
               strokeWidth={1.5}
@@ -127,56 +127,73 @@ export function TicketsListPage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar por protocolo, título, local ou responsável"
               aria-label="Buscar chamados"
-              className="w-full h-9 pl-9 pr-3 rounded-lg bg-[#FAFAFA] border border-black/[0.1] text-sm text-[#171717] placeholder:text-[#737373] focus:bg-white focus:outline-none focus:border-[#1D35B3] transition-colors duration-150"
+              className="w-full h-9 pl-9 pr-3 rounded-lg bg-[#FAFAFA] border border-black/[0.1] text-sm text-[#171717] placeholder:text-[#737373] focus:bg-white focus:outline-none focus:border-[#1D35B3]"
             />
           </div>
 
-          <div className="md:col-span-2">
-            <select
-              aria-label="Status"
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full h-9 px-3 rounded-lg bg-[#FAFAFA] border border-black/[0.1] text-sm text-[#171717] focus:bg-white focus:outline-none focus:border-[#1D35B3]"
-            >
-              <option value="">Todos os status</option>
-              {([1, 2, 3, 4] as StatusId[]).map((id) => (
-                <option key={id} value={id}>
-                  {STATUS_META[id].label}
-                </option>
-              ))}
-            </select>
-          </div>
+          <div className="xl:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="relative">
+              <select
+                aria-label="Status"
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="w-full h-9 pl-3 pr-8 rounded-lg appearance-none bg-[#FAFAFA] border border-black/[0.1] text-sm text-[#171717] truncate focus:bg-white focus:outline-none focus:border-[#1D35B3]"
+              >
+                <option value="">Todos os status</option>
+                {([1, 2, 3, 4] as StatusId[]).map((id) => (
+                  <option key={id} value={id}>
+                    {STATUS_META[id].label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                size={15}
+                strokeWidth={1.5}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#737373] pointer-events-none"
+              />
+            </div>
 
-          <div className="md:col-span-3">
-            <select
-              aria-label="Prédio"
-              value={predioFilter}
-              onChange={(e) => setPredioFilter(e.target.value)}
-              className="w-full h-9 px-3 rounded-lg bg-[#FAFAFA] border border-black/[0.1] text-sm text-[#171717] focus:bg-white focus:outline-none focus:border-[#1D35B3]"
-            >
-              <option value="">Todos os prédios</option>
-              {db.predios.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.nome}
-                </option>
-              ))}
-            </select>
-          </div>
+            <div className="relative">
+              <select
+                aria-label="Prédio"
+                value={predioFilter}
+                onChange={(e) => setPredioFilter(e.target.value)}
+                className="w-full h-9 pl-3 pr-8 rounded-lg appearance-none bg-[#FAFAFA] border border-black/[0.1] text-sm text-[#171717] truncate focus:bg-white focus:outline-none focus:border-[#1D35B3]"
+              >
+                <option value="">Todos os prédios</option>
+                {db.predios.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.nome}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                size={15}
+                strokeWidth={1.5}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#737373] pointer-events-none"
+              />
+            </div>
 
-          <div className="md:col-span-2">
-            <select
-              aria-label="Prioridade"
-              value={prioFilter}
-              onChange={(e) => setPrioFilter(e.target.value)}
-              className="w-full h-9 px-3 rounded-lg bg-[#FAFAFA] border border-black/[0.1] text-sm text-[#171717] focus:bg-white focus:outline-none focus:border-[#1D35B3]"
-            >
-              <option value="">Prioridade</option>
-              {(['baixa', 'media', 'alta', 'urgente'] as Prioridade[]).map((prio) => (
-                <option key={prio} value={prio}>
-                  {PRIORITY_META[prio].label}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <select
+                aria-label="Prioridade"
+                value={prioFilter}
+                onChange={(e) => setPrioFilter(e.target.value)}
+                className="w-full h-9 pl-3 pr-8 rounded-lg appearance-none bg-[#FAFAFA] border border-black/[0.1] text-sm text-[#171717] truncate focus:bg-white focus:outline-none focus:border-[#1D35B3]"
+              >
+                <option value="">Todas prioridades</option>
+                {(['baixa', 'media', 'alta', 'urgente'] as Prioridade[]).map((prio) => (
+                  <option key={prio} value={prio}>
+                    {PRIORITY_META[prio].label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                size={15}
+                strokeWidth={1.5}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#737373] pointer-events-none"
+              />
+            </div>
           </div>
         </div>
 
