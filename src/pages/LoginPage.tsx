@@ -74,7 +74,7 @@ export function LoginPage() {
       </div>
 
       <main className="flex-1 flex items-center justify-center px-6 pb-12">
-        <div className="w-full max-w-[420px] rounded-xl bg-white border border-black/[0.08] p-8 shadow-[0_1px_2px_rgba(0,0,0,0.05)] space-y-6">
+        <div className="odesk-page-enter w-full max-w-[420px] rounded-xl bg-white border border-black/[0.08] p-8 shadow-[0_1px_2px_rgba(0,0,0,0.05)] space-y-6">
           <div className="space-y-2">
             <OdeskLogo />
             <h1 className="text-xl font-medium text-[#171717] pt-2">Entrar no sistema</h1>

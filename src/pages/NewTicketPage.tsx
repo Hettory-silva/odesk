@@ -223,8 +223,9 @@ export function NewTicketPage() {
 
         {responsavelAtribuido ? (
           <div
+            key={responsavelAtribuido.id}
             data-testid="auto-responsavel"
-            className="rounded-lg bg-[#FAFAFA] border border-black/[0.08] px-4 py-3 flex items-center justify-between gap-3"
+            className="odesk-row-enter rounded-lg bg-[#FAFAFA] border border-black/[0.08] px-4 py-3 flex items-center justify-between gap-3"
           >
             <div className="text-xs">
               <div className="text-[#737373]">Responsável atribuído automaticamente</div>

@@ -159,11 +159,11 @@ export function AppShell() {
       {mobileMenuOpen ? (
         <div className="fixed inset-0 z-40 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/35"
+            className="fixed inset-0 bg-black/35 odesk-modal-backdrop"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-[264px] max-w-[85vw] bg-white border-r border-black/[0.08] flex flex-col">
+          <aside className="relative z-10 w-[264px] max-w-[85vw] bg-white border-r border-black/[0.08] flex flex-col odesk-drawer-panel">
             <div className="h-[60px] px-5 flex items-center justify-between border-b border-black/[0.08]">
               <OdeskLogo size="sm" />
               <button
@@ -229,7 +229,9 @@ export function AppShell() {
         </header>
 
         <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <Outlet />
+          <div key={location.pathname} className="odesk-page-enter">
+            <Outlet />
+          </div>
         </main>
       </div>
 

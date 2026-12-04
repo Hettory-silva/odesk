@@ -206,7 +206,7 @@ export function InfrastructurePage() {
 
       {/* PRÉDIOS */}
       {tab === 'predios' ? (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div key="predios" className="odesk-page-enter grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <form
             onSubmit={handleSavePredio}
             className="lg:col-span-4 rounded-xl bg-white border border-black/[0.08] p-5 space-y-4"
@@ -302,7 +302,7 @@ export function InfrastructurePage() {
 
       {/* LOCAIS */}
       {tab === 'locais' ? (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div key="locais" className="odesk-page-enter grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <form
             onSubmit={handleSaveLocal}
             className="lg:col-span-4 rounded-xl bg-white border border-black/[0.08] p-5 space-y-4"
@@ -437,7 +437,7 @@ export function InfrastructurePage() {
 
       {/* OBJETOS */}
       {tab === 'objetos' ? (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div key="objetos" className="odesk-page-enter grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <form
             onSubmit={handleSaveObjeto}
             className="lg:col-span-4 rounded-xl bg-white border border-black/[0.08] p-5 space-y-4"

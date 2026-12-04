@@ -27,6 +27,12 @@ function createMemoryStorage(): Storage {
 }
 
 beforeAll(() => {
+  Object.defineProperty(window, 'scrollTo', {
+    value: () => {},
+    configurable: true,
+    writable: true,
+  });
+
   if (typeof window.localStorage?.clear !== 'function') {
     const memoryStorage = createMemoryStorage();
     Object.defineProperty(window, 'localStorage', {

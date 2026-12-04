@@ -61,7 +61,7 @@ export function LandingPage() {
       </header>
 
       <main>
-        <section className="max-w-[1200px] mx-auto px-6 pt-16 pb-20 lg:pt-24 lg:pb-24">
+        <section className="max-w-[1200px] mx-auto px-6 pt-16 pb-20 lg:pt-24 lg:pb-24 odesk-page-enter">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5 space-y-6">
               <p className="font-mono text-xs text-[#525252]">

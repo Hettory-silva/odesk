@@ -47,7 +47,10 @@ export function DashboardPage() {
 
       {/* 4 Compact Stat Cards — Numbers Only */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-xl bg-white border border-black/[0.08] p-5">
+        <div
+          style={{ ['--stagger-i' as string]: 0 }}
+          className="odesk-stagger rounded-xl bg-white border border-black/[0.08] p-5"
+        >
           <div className="text-[13px] text-[#525252]">Total de chamados</div>
           <div
             data-testid="kpi-total"
@@ -60,7 +63,10 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-xl bg-white border border-black/[0.08] p-5">
+        <div
+          style={{ ['--stagger-i' as string]: 1 }}
+          className="odesk-stagger rounded-xl bg-white border border-black/[0.08] p-5"
+        >
           <div className="text-[13px] text-[#525252]">Pendentes</div>
           <div
             data-testid="kpi-pendentes"
@@ -71,7 +77,10 @@ export function DashboardPage() {
           <div className="text-xs text-[#737373] mt-2">Aguardando primeira análise</div>
         </div>
 
-        <div className="rounded-xl bg-white border border-black/[0.08] p-5">
+        <div
+          style={{ ['--stagger-i' as string]: 2 }}
+          className="odesk-stagger rounded-xl bg-white border border-black/[0.08] p-5"
+        >
           <div className="text-[13px] text-[#525252]">Em análise e andamento</div>
           <div
             data-testid="kpi-andamento"
@@ -84,7 +93,10 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-xl bg-white border border-black/[0.08] p-5">
+        <div
+          style={{ ['--stagger-i' as string]: 3 }}
+          className="odesk-stagger rounded-xl bg-white border border-black/[0.08] p-5"
+        >
           <div className="text-[13px] text-[#525252]">Concluídos</div>
           <div
             data-testid="kpi-concluidas"
@@ -125,7 +137,7 @@ export function DashboardPage() {
           </div>
 
           <div className="space-y-5 pt-2">
-            {metrics.porPredio.map((item) => {
+            {metrics.porPredio.map((item, idx) => {
               const barWidthPct = Math.round((item.total / maxPorPredio) * 100);
               const seg = (count: number) =>
                 item.total === 0 ? 0 : (count / item.total) * 100;
@@ -144,8 +156,11 @@ export function DashboardPage() {
                   <div className="h-7 w-full rounded-md bg-[#F4F4F5] p-1 flex items-center">
                     {item.total > 0 ? (
                       <div
-                        className="h-full rounded-[4px] overflow-hidden flex"
-                        style={{ width: `${Math.max(barWidthPct, 8)}%` }}
+                        className="h-full rounded-[4px] overflow-hidden flex odesk-bar-enter"
+                        style={{
+                          width: `${Math.max(barWidthPct, 8)}%`,
+                          ['--stagger-i' as string]: idx,
+                        }}
                         aria-label={`${item.predioNome}: ${item.total} chamados`}
                       >
                         {item.pendentes > 0 ? (

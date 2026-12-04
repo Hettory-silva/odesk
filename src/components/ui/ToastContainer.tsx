@@ -21,7 +21,7 @@ export function ToastContainer() {
         <div
           key={toast.id}
           role="status"
-          className="flex items-center justify-between gap-3 rounded-lg bg-white border border-black/[0.1] px-4 py-3 text-sm text-[#171717] shadow-[0_8px_24px_rgba(0,0,0,0.06)]"
+          className="odesk-toast-enter flex items-center justify-between gap-3 rounded-lg bg-white border border-black/[0.1] px-4 py-3 text-sm text-[#171717] shadow-[0_8px_24px_rgba(0,0,0,0.06)]"
         >
           <span className="flex items-center gap-2.5 min-w-0">
             <span

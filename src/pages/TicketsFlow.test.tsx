@@ -86,9 +86,12 @@ describe('Fluxo de Chamados', () => {
     // Ocorrência 101 tem responsavelId = 22 (Carlos Eduardo) e statusId = 1
     renderTicketsApp('/app/chamados/101', 22);
 
+    expect(screen.getByText('1 evento')).toBeInTheDocument();
+
     await user.selectOptions(screen.getByLabelText(/Status do chamado/i), '3');
     await user.click(screen.getByRole('button', { name: /Salvar alterações/i }));
     expect(screen.getByText(/Status alterado para Em andamento/i)).toBeInTheDocument();
+    expect(screen.getByText('2 eventos')).toBeInTheDocument();
 
     await user.type(screen.getByLabelText(/Novo comentário/i), 'Peça de reposição solicitada');
     await user.click(screen.getByRole('button', { name: /Enviar comentário/i }));

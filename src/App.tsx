@@ -1,4 +1,5 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { OdeskProvider } from './context/OdeskContext';
 import { ToastContainer } from './components/ui/ToastContainer';
 import { ProtectedRoute } from './components/layout/ProtectedRoute';
@@ -12,15 +13,25 @@ import { TicketDetailPage } from './pages/TicketDetailPage';
 import { UsersPage } from './pages/UsersPage';
 import { InfrastructurePage } from './pages/InfrastructurePage';
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 export function App() {
   return (
     <OdeskProvider>
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route element={<ProtectedRoute />}>
             <Route element={<AppShell />}>
+              <Route path="/app" element={<Navigate to="/app/dashboard" replace />} />
               <Route path="/app/dashboard" element={<DashboardPage />} />
               <Route path="/app/chamados" element={<TicketsListPage />} />
               <Route path="/app/chamados/novo" element={<NewTicketPage />} />

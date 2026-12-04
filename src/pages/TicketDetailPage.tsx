@@ -353,7 +353,8 @@ export function TicketDetailPage() {
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-medium text-[#171717]">Histórico e comentários</h2>
               <span className="font-mono text-xs tabular-nums text-[#737373]">
-                {ticket.comentarios.length} eventos
+                {ticket.comentarios.length}{' '}
+                {ticket.comentarios.length === 1 ? 'evento' : 'eventos'}
               </span>
             </div>
 
@@ -364,7 +365,7 @@ export function TicketDetailPage() {
                 return (
                   <li
                     key={entry.id}
-                    className={`rounded-lg px-4 py-3 border ${
+                    className={`odesk-row-enter rounded-lg px-4 py-3 border ${
                       isStatusEvent
                         ? 'bg-[#FAFAFA] border-black/[0.06]'
                         : 'bg-white border-black/[0.08]'

@@ -28,6 +28,7 @@
     font-family: var(--font-sans);
     color: var(--color-ink);
     background-color: var(--color-app-bg);
+    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -35,9 +36,181 @@
   button,
   [role="button"] {
     cursor: pointer;
+    transition-property: color, background-color, border-color, opacity, transform;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-standard);
+  }
+
+  button:not(:disabled):active,
+  [role="button"]:active {
+    transform: scale(0.98);
+  }
+
+  a {
+    transition-property: color, background-color, border-color, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-standard);
+  }
+
+  input,
+  select,
+  textarea {
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-standard);
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+@keyframes odesk-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes odesk-stagger-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes odesk-bar-enter {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes odesk-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes odesk-modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes odesk-drawer-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes odesk-toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes odesk-row-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.odesk-page-enter {
+  animation: odesk-page-enter 280ms var(--ease-standard) both;
+}
+
+.odesk-stagger {
+  animation: odesk-stagger-enter 300ms var(--ease-standard) both;
+  animation-delay: calc(var(--stagger-i, 0) * 45ms);
+}
+
+.odesk-bar-enter {
+  transform-origin: left center;
+  animation: odesk-bar-enter 420ms var(--ease-standard) both;
+  animation-delay: calc(var(--stagger-i, 0) * 55ms);
+}
+
+.odesk-modal-backdrop {
+  animation: odesk-backdrop-enter 160ms var(--ease-standard) both;
+}
+
+.odesk-modal-panel {
+  animation: odesk-modal-enter 190ms var(--ease-standard) both;
+}
+
+.odesk-drawer-panel {
+  animation: odesk-drawer-enter 220ms var(--ease-standard) both;
+}
+
+.odesk-toast-enter {
+  animation: odesk-toast-enter 200ms var(--ease-standard) both;
+}
+
+.odesk-row-enter {
+  animation: odesk-row-enter 220ms var(--ease-standard) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .odesk-page-enter,
+  .odesk-stagger,
+  .odesk-bar-enter,
+  .odesk-modal-backdrop,
+  .odesk-modal-panel,
+  .odesk-drawer-panel,
+  .odesk-toast-enter,
+  .odesk-row-enter {
+    animation: none;
+  }
+
+  button,
+  [role="button"],
+  a,
+  input,
+  select,
+  textarea {
+    transition-duration: 0.01ms;
+  }
+
+  button:not(:disabled):active,
+  [role="button"]:active {
+    transform: none;
+  }
 }

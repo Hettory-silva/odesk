@@ -208,7 +208,10 @@ export function TicketsListPage() {
       </div>
 
       {/* Desktop Table */}
-      <div className="hidden md:block rounded-xl bg-white border border-black/[0.08] overflow-x-auto">
+      <div
+        key={`table-${scopeFilter}`}
+        className="odesk-row-enter hidden md:block rounded-xl bg-white border border-black/[0.08] overflow-x-auto"
+      >
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-[#FAFAFA] border-b border-black/[0.08] text-xs font-medium text-[#525252]">

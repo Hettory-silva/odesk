@@ -30,7 +30,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4 odesk-modal-backdrop"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -39,7 +39,7 @@ export function Modal({
       }}
     >
       <div
-        className={`w-full ${maxWidthClass} rounded-xl bg-white border border-black/[0.08] shadow-[0_8px_24px_rgba(0,0,0,0.08)] overflow-hidden`}
+        className={`w-full ${maxWidthClass} rounded-xl bg-white border border-black/[0.08] shadow-[0_8px_24px_rgba(0,0,0,0.08)] overflow-hidden odesk-modal-panel`}
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-black/[0.08]">
           <h2 className="text-[15px] font-medium text-[#171717]">{title}</h2>
