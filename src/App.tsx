@@ -9,6 +9,8 @@ import { DashboardPage } from './pages/DashboardPage';
 import { TicketsListPage } from './pages/TicketsListPage';
 import { NewTicketPage } from './pages/NewTicketPage';
 import { TicketDetailPage } from './pages/TicketDetailPage';
+import { UsersPage } from './pages/UsersPage';
+import { InfrastructurePage } from './pages/InfrastructurePage';
 
 export function App() {
   return (
@@ -23,6 +25,8 @@ export function App() {
               <Route path="/app/chamados" element={<TicketsListPage />} />
               <Route path="/app/chamados/novo" element={<NewTicketPage />} />
               <Route path="/app/chamados/:id" element={<TicketDetailPage />} />
+              <Route path="/app/usuarios" element={<UsersPage />} />
+              <Route path="/app/infraestrutura" element={<InfrastructurePage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
