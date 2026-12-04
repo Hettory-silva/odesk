@@ -380,14 +380,14 @@ export function InfrastructurePage() {
             </div>
           </form>
 
-          <div className="lg:col-span-8 rounded-xl bg-white border border-black/[0.08] overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <div className="lg:col-span-8 rounded-xl bg-white border border-black/[0.08] overflow-hidden">
+            <table className="w-full table-fixed text-left border-collapse">
               <thead>
                 <tr className="bg-[#FAFAFA] border-b border-black/[0.08] text-xs font-medium text-[#525252]">
                   <th className="py-3 px-4 font-medium">Local</th>
-                  <th className="py-3 px-4 font-medium">Prédio</th>
-                  <th className="py-3 px-4 font-medium">Responsável</th>
-                  <th className="py-3 px-4 font-medium text-right">Ações</th>
+                  <th className="hidden sm:table-cell py-3 px-4 font-medium w-[190px]">Prédio</th>
+                  <th className="py-3 px-4 font-medium w-[150px]">Responsável</th>
+                  <th className="py-3 px-4 font-medium text-right w-[88px]">Ações</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-black/[0.06] text-sm">
@@ -396,9 +396,16 @@ export function InfrastructurePage() {
                   const resp = db.users.find((u) => u.id === l.responsavelId);
                   return (
                     <tr key={l.id} className="hover:bg-[#FAFAFA]">
-                      <td className="py-3 px-4 font-medium text-[#171717]">{l.nome}</td>
-                      <td className="py-3 px-4 text-[#525252]">{predio?.nome ?? '—'}</td>
-                      <td className="py-3 px-4 text-[#525252]">
+                      <td className="py-3 px-4 font-medium text-[#171717] min-w-0">
+                        <div className="truncate">{l.nome}</div>
+                        <div className="sm:hidden text-xs text-[#737373] truncate mt-0.5">
+                          {predio?.nome ?? '—'}
+                        </div>
+                      </td>
+                      <td className="hidden sm:table-cell py-3 px-4 text-[#525252] truncate">
+                        {predio?.nome ?? '—'}
+                      </td>
+                      <td className="py-3 px-4 text-[#525252] truncate">
                         {resp ? `${resp.nome} ${resp.sobrenome}` : '—'}
                       </td>
                       <td className="py-3 px-4 text-right whitespace-nowrap">
@@ -501,13 +508,13 @@ export function InfrastructurePage() {
             </div>
           </form>
 
-          <div className="lg:col-span-8 rounded-xl bg-white border border-black/[0.08] overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+          <div className="lg:col-span-8 rounded-xl bg-white border border-black/[0.08] overflow-hidden">
+            <table className="w-full table-fixed text-left border-collapse">
               <thead>
                 <tr className="bg-[#FAFAFA] border-b border-black/[0.08] text-xs font-medium text-[#525252]">
                   <th className="py-3 px-4 font-medium">Objeto</th>
-                  <th className="py-3 px-4 font-medium">Local</th>
-                  <th className="py-3 px-4 font-medium text-right">Ações</th>
+                  <th className="py-3 px-4 font-medium w-[190px]">Local</th>
+                  <th className="py-3 px-4 font-medium text-right w-[88px]">Ações</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-black/[0.06] text-sm">
@@ -515,8 +522,8 @@ export function InfrastructurePage() {
                   const local = db.locais.find((l) => l.id === o.localId);
                   return (
                     <tr key={o.id} className="hover:bg-[#FAFAFA]">
-                      <td className="py-3 px-4 font-medium text-[#171717]">{o.nome}</td>
-                      <td className="py-3 px-4 text-[#525252]">{local?.nome ?? '—'}</td>
+                      <td className="py-3 px-4 font-medium text-[#171717] truncate">{o.nome}</td>
+                      <td className="py-3 px-4 text-[#525252] truncate">{local?.nome ?? '—'}</td>
                       <td className="py-3 px-4 text-right whitespace-nowrap">
                         <div className="inline-flex gap-1">
                           <button

@@ -207,21 +207,21 @@ export function TicketsListPage() {
         </div>
       </div>
 
-      {/* Desktop Table */}
+      {/* Desktop & Tablet Responsive Table (Zero Horizontal Scroll) */}
       <div
         key={`table-${scopeFilter}`}
-        className="odesk-row-enter hidden md:block rounded-xl bg-white border border-black/[0.08] overflow-x-auto"
+        className="odesk-row-enter hidden md:block rounded-xl bg-white border border-black/[0.08] overflow-hidden"
       >
-        <table className="w-full text-left border-collapse">
+        <table className="w-full table-fixed text-left border-collapse">
           <thead>
             <tr className="bg-[#FAFAFA] border-b border-black/[0.08] text-xs font-medium text-[#525252]">
-              <th className="py-3 px-4 font-medium">Protocolo</th>
+              <th className="py-3 px-4 font-medium w-[98px]">Protocolo</th>
               <th className="py-3 px-4 font-medium">Ocorrência e local</th>
-              <th className="py-3 px-4 font-medium">Solicitante</th>
-              <th className="py-3 px-4 font-medium">Responsável</th>
-              <th className="py-3 px-4 font-medium">Prioridade</th>
-              <th className="py-3 px-4 font-medium">Status</th>
-              <th className="py-3 px-4 font-medium text-right">Ações</th>
+              <th className="hidden xl:table-cell py-3 px-4 font-medium w-[140px]">Solicitante</th>
+              <th className="py-3 px-4 font-medium w-[156px]">Responsável</th>
+              <th className="hidden xl:table-cell py-3 px-4 font-medium w-[96px]">Prioridade</th>
+              <th className="py-3 px-4 font-medium w-[136px]">Status</th>
+              <th className="py-3 px-4 font-medium text-right w-[88px]">Ações</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-black/[0.06] text-sm">
@@ -236,10 +236,11 @@ export function TicketsListPage() {
                   <td className="py-3.5 px-4 align-middle whitespace-nowrap">
                     <ProtocolCode id={ticket.id} />
                   </td>
-                  <td className="py-3.5 px-4 align-middle max-w-[300px]">
+                  <td className="py-3.5 px-4 align-middle min-w-0">
                     <Link
                       to={`/app/chamados/${ticket.id}`}
                       className="font-medium text-[#171717] hover:text-[#1D35B3] transition-colors duration-150 block truncate"
+                      title={ticket.titulo}
                     >
                       {ticket.titulo}
                     </Link>
@@ -247,13 +248,18 @@ export function TicketsListPage() {
                       {localMap.get(ticket.localId)} • {predioMap.get(ticket.predioId)}
                     </div>
                   </td>
-                  <td className="py-3.5 px-4 align-middle text-[#525252] whitespace-nowrap">
+                  <td className="hidden xl:table-cell py-3.5 px-4 align-middle text-[#525252] truncate">
                     {userMap.get(ticket.criadoPorId) ?? '—'}
                   </td>
-                  <td className="py-3.5 px-4 align-middle text-[#171717] whitespace-nowrap">
-                    {userMap.get(ticket.responsavelId) ?? '—'}
+                  <td className="py-3.5 px-4 align-middle min-w-0">
+                    <div className="text-[#171717] truncate">
+                      {userMap.get(ticket.responsavelId) ?? '—'}
+                    </div>
+                    <div className="xl:hidden text-xs text-[#737373] truncate mt-0.5">
+                      Por {userMap.get(ticket.criadoPorId) ?? '—'}
+                    </div>
                   </td>
-                  <td className="py-3.5 px-4 align-middle whitespace-nowrap">
+                  <td className="hidden xl:table-cell py-3.5 px-4 align-middle whitespace-nowrap">
                     <span
                       className="text-xs font-medium"
                       style={{ color: PRIORITY_META[ticket.prioridade].color }}
@@ -263,6 +269,12 @@ export function TicketsListPage() {
                   </td>
                   <td className="py-3.5 px-4 align-middle whitespace-nowrap">
                     <StatusIndicator statusId={ticket.statusId} />
+                    <div
+                      className="xl:hidden text-[11px] font-medium mt-0.5"
+                      style={{ color: PRIORITY_META[ticket.prioridade].color }}
+                    >
+                      {PRIORITY_META[ticket.prioridade].label}
+                    </div>
                   </td>
                   <td className="py-3.5 px-4 align-middle text-right whitespace-nowrap">
                     <div className="inline-flex items-center gap-1">
@@ -300,13 +312,14 @@ export function TicketsListPage() {
       </div>
 
       {/* Mobile Cards */}
-      <div className="md:hidden space-y-3">
-        {filteredTickets.map((ticket) => {
+      <div key={`cards-${scopeFilter}`} className="md:hidden space-y-3">
+        {filteredTickets.map((ticket, idx) => {
           const allowDelete = canDeleteTicket(currentUser, ticket);
           return (
             <div
               key={ticket.id}
-              className="rounded-xl bg-white border border-black/[0.08] p-4 space-y-3"
+              style={{ ['--stagger-i' as string]: Math.min(idx, 7) }}
+              className="odesk-row-enter rounded-xl bg-white border border-black/[0.08] p-4 space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
                 <ProtocolCode id={ticket.id} />
@@ -323,8 +336,14 @@ export function TicketsListPage() {
                   {localMap.get(ticket.localId)} • {predioMap.get(ticket.predioId)}
                 </p>
               </div>
-              <div className="flex items-center justify-between pt-2 border-t border-black/[0.06] text-xs text-[#525252]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/[0.06] text-xs text-[#525252]">
                 <span>Resp.: {userMap.get(ticket.responsavelId) ?? '—'}</span>
+                <span
+                  className="font-medium"
+                  style={{ color: PRIORITY_META[ticket.prioridade].color }}
+                >
+                  {PRIORITY_META[ticket.prioridade].label}
+                </span>
                 <span className="font-mono tabular-nums">{formatDate(ticket.createdAt)}</span>
               </div>
               <div className="flex items-center justify-end gap-2">

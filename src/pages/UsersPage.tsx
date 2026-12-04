@@ -200,16 +200,16 @@ export function UsersPage() {
         </div>
       </div>
 
-      {/* Table */}
-      <div className="rounded-xl bg-white border border-black/[0.08] overflow-x-auto">
-        <table className="w-full text-left border-collapse">
+      {/* Desktop & Tablet Responsive Table (Zero Horizontal Scroll) */}
+      <div className="hidden md:block rounded-xl bg-white border border-black/[0.08] overflow-hidden">
+        <table className="w-full table-fixed text-left border-collapse">
           <thead>
             <tr className="bg-[#FAFAFA] border-b border-black/[0.08] text-xs font-medium text-[#525252]">
-              <th className="py-3 px-4 font-medium">Usuário</th>
-              <th className="py-3 px-4 font-medium">RM</th>
+              <th className="py-3 px-4 font-medium w-[220px]">Usuário</th>
+              <th className="hidden lg:table-cell py-3 px-4 font-medium w-[92px]">RM</th>
               <th className="py-3 px-4 font-medium">E-mail</th>
-              <th className="py-3 px-4 font-medium">Perfil</th>
-              <th className="py-3 px-4 font-medium text-right">Ações</th>
+              <th className="py-3 px-4 font-medium w-[112px]">Perfil</th>
+              <th className="py-3 px-4 font-medium text-right w-[116px]">Ações</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-black/[0.06] text-sm">
@@ -223,16 +223,21 @@ export function UsersPage() {
                   style={{ ['--stagger-i' as string]: Math.min(idx, 7) }}
                   className="odesk-row-enter hover:bg-[#F4F4F5]/75 transition-colors duration-150"
                 >
-                  <td className="py-3.5 px-4 align-middle whitespace-nowrap">
-                    <div className="flex items-center gap-3">
+                  <td className="py-3.5 px-4 align-middle min-w-0">
+                    <div className="flex items-center gap-3 min-w-0">
                       <Avatar nome={u.nome} sobrenome={u.sobrenome} avatar={u.avatar} size="sm" />
-                      <span className="font-medium text-[#171717]">{fullName}</span>
+                      <div className="min-w-0">
+                        <div className="font-medium text-[#171717] truncate">{fullName}</div>
+                        <div className="lg:hidden font-mono text-xs text-[#737373] truncate">
+                          RM {u.rm}
+                        </div>
+                      </div>
                     </div>
                   </td>
-                  <td className="py-3.5 px-4 align-middle font-mono text-xs tabular-nums text-[#525252] whitespace-nowrap">
+                  <td className="hidden lg:table-cell py-3.5 px-4 align-middle font-mono text-xs tabular-nums text-[#525252] whitespace-nowrap">
                     {u.rm}
                   </td>
-                  <td className="py-3.5 px-4 align-middle text-[#525252] whitespace-nowrap">
+                  <td className="py-3.5 px-4 align-middle text-[#525252] truncate" title={u.email}>
                     {u.email}
                   </td>
                   <td className="py-3.5 px-4 align-middle whitespace-nowrap">
@@ -287,6 +292,70 @@ export function UsersPage() {
             ) : null}
           </tbody>
         </table>
+      </div>
+
+      {/* Mobile Cards */}
+      <div className="md:hidden space-y-3">
+        {filteredUsers.map((u, idx) => {
+          const fullName = `${u.nome} ${u.sobrenome}`;
+          const allowEdit = canEditUser(currentUser, u.id);
+          const allowDelete = isAdmin && currentUser?.id !== u.id;
+          return (
+            <div
+              key={u.id}
+              style={{ ['--stagger-i' as string]: Math.min(idx, 7) }}
+              className="odesk-row-enter rounded-xl bg-white border border-black/[0.08] p-4 space-y-3"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <Avatar nome={u.nome} sobrenome={u.sobrenome} avatar={u.avatar} size="sm" />
+                  <div className="min-w-0">
+                    <div className="text-sm font-medium text-[#171717] truncate">{fullName}</div>
+                    <div className="font-mono text-xs text-[#737373] truncate">
+                      {ROLE_META[u.nivel].label} • RM {u.rm}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="text-xs text-[#525252] truncate">{u.email}</div>
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-black/[0.06]">
+                <button
+                  type="button"
+                  onClick={() => setViewUser(u)}
+                  className="h-8 px-3 rounded-lg bg-[#F4F4F5] text-xs font-medium text-[#171717]"
+                >
+                  Ver ficha
+                </button>
+                {allowEdit ? (
+                  <button
+                    type="button"
+                    onClick={() => openEdit(u)}
+                    className="h-8 px-3 rounded-lg border border-black/[0.1] text-xs font-medium text-[#171717]"
+                  >
+                    Editar
+                  </button>
+                ) : null}
+                {allowDelete ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDeleteError(null);
+                      setUserToDelete(u);
+                    }}
+                    className="h-8 px-3 rounded-lg border border-[#FECACA] text-xs font-medium text-[#DC2626]"
+                  >
+                    Excluir
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          );
+        })}
+        {filteredUsers.length === 0 ? (
+          <div className="rounded-xl bg-white border border-black/[0.08] p-8 text-center text-sm text-[#737373]">
+            Nenhum usuário encontrado.
+          </div>
+        ) : null}
       </div>
 
       {/* View Modal */}

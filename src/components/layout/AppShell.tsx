@@ -136,7 +136,7 @@ export function AppShell() {
   const gestaoItems = navItems.filter((item) => item.group === 'gestao');
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#171717] flex">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#171717] flex overflow-x-clip">
       {/* Desktop Collapsible Sidebar with Gliding Active Indicator */}
       <aside
         className={`hidden lg:flex lg:flex-col shrink-0 bg-white border-r border-black/[0.08] odesk-sidebar-shell overflow-hidden ${
