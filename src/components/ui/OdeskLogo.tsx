@@ -28,7 +28,8 @@ export function OdeskLogo({ size = 'md' }: { size?: 'sm' | 'md' }) {
         />
       </svg>
       <span
-        className={`font-semibold tracking-tight text-[#171717] leading-none ${
+        style={{ fontFamily: 'var(--font-display)' }}
+        className={`font-semibold tracking-[-0.02em] text-[#171717] leading-none ${
           size === 'sm' ? 'text-[15px]' : 'text-[17px]'
         }`}
       >

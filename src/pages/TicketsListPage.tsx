@@ -137,7 +137,7 @@ export function TicketsListPage() {
                 aria-label="Status"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full h-9 pl-3 pr-8 rounded-lg appearance-none bg-[#FAFAFA] border border-black/[0.1] text-sm text-[#171717] truncate focus:bg-white focus:outline-none focus:border-[#1D35B3]"
+                className="w-full h-9 px-8 rounded-lg appearance-none bg-[#FAFAFA] border border-black/[0.1] text-sm text-center text-[#171717] truncate focus:bg-white focus:outline-none focus:border-[#1D35B3]"
               >
                 <option value="">Todos os status</option>
                 {([1, 2, 3, 4] as StatusId[]).map((id) => (
@@ -158,7 +158,7 @@ export function TicketsListPage() {
                 aria-label="Prédio"
                 value={predioFilter}
                 onChange={(e) => setPredioFilter(e.target.value)}
-                className="w-full h-9 pl-3 pr-8 rounded-lg appearance-none bg-[#FAFAFA] border border-black/[0.1] text-sm text-[#171717] truncate focus:bg-white focus:outline-none focus:border-[#1D35B3]"
+                className="w-full h-9 px-8 rounded-lg appearance-none bg-[#FAFAFA] border border-black/[0.1] text-sm text-center text-[#171717] truncate focus:bg-white focus:outline-none focus:border-[#1D35B3]"
               >
                 <option value="">Todos os prédios</option>
                 {db.predios.map((p) => (
@@ -179,7 +179,7 @@ export function TicketsListPage() {
                 aria-label="Prioridade"
                 value={prioFilter}
                 onChange={(e) => setPrioFilter(e.target.value)}
-                className="w-full h-9 pl-3 pr-8 rounded-lg appearance-none bg-[#FAFAFA] border border-black/[0.1] text-sm text-[#171717] truncate focus:bg-white focus:outline-none focus:border-[#1D35B3]"
+                className="w-full h-9 px-8 rounded-lg appearance-none bg-[#FAFAFA] border border-black/[0.1] text-sm text-center text-[#171717] truncate focus:bg-white focus:outline-none focus:border-[#1D35B3]"
               >
                 <option value="">Todas prioridades</option>
                 {(['baixa', 'media', 'alta', 'urgente'] as Prioridade[]).map((prio) => (
@@ -197,7 +197,7 @@ export function TicketsListPage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pt-1">
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
           {(
             [
               { key: 'all', label: 'Todos' },
@@ -232,13 +232,13 @@ export function TicketsListPage() {
         <table className="w-full table-fixed text-left border-collapse">
           <thead>
             <tr className="bg-[#FAFAFA] border-b border-black/[0.08] text-xs font-medium text-[#525252]">
-              <th className="py-3 px-4 font-medium w-[98px]">Protocolo</th>
-              <th className="py-3 px-4 font-medium">Ocorrência e local</th>
-              <th className="hidden xl:table-cell py-3 px-4 font-medium w-[140px]">Solicitante</th>
-              <th className="py-3 px-4 font-medium w-[156px]">Responsável</th>
-              <th className="hidden xl:table-cell py-3 px-4 font-medium w-[96px]">Prioridade</th>
-              <th className="py-3 px-4 font-medium w-[136px]">Status</th>
-              <th className="py-3 px-4 font-medium text-right w-[88px]">Ações</th>
+              <th className="py-3 px-4 font-medium text-center w-[98px]">Protocolo</th>
+              <th className="py-3 px-4 font-medium text-left">Ocorrência e local</th>
+              <th className="hidden xl:table-cell py-3 px-4 font-medium text-center w-[140px]">Solicitante</th>
+              <th className="py-3 px-4 font-medium text-center w-[156px]">Responsável</th>
+              <th className="hidden xl:table-cell py-3 px-4 font-medium text-center w-[96px]">Prioridade</th>
+              <th className="py-3 px-4 font-medium text-center w-[136px]">Status</th>
+              <th className="py-3 px-4 font-medium text-center w-[88px]">Ações</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-black/[0.06] text-sm">
@@ -250,10 +250,10 @@ export function TicketsListPage() {
                   style={{ ['--stagger-i' as string]: Math.min(idx, 7) }}
                   className="odesk-row-enter hover:bg-[#F4F4F5]/75 transition-colors duration-150"
                 >
-                  <td className="py-3.5 px-4 align-middle whitespace-nowrap">
+                  <td className="py-3.5 px-4 align-middle text-center whitespace-nowrap">
                     <ProtocolCode id={ticket.id} />
                   </td>
-                  <td className="py-3.5 px-4 align-middle min-w-0">
+                  <td className="py-3.5 px-4 align-middle text-left min-w-0">
                     <Link
                       to={`/app/chamados/${ticket.id}`}
                       className="font-medium text-[#171717] hover:text-[#1D35B3] transition-colors duration-150 block truncate"
@@ -265,10 +265,10 @@ export function TicketsListPage() {
                       {localMap.get(ticket.localId)} • {predioMap.get(ticket.predioId)}
                     </div>
                   </td>
-                  <td className="hidden xl:table-cell py-3.5 px-4 align-middle text-[#525252] truncate">
+                  <td className="hidden xl:table-cell py-3.5 px-4 align-middle text-center text-[#525252] truncate">
                     {userMap.get(ticket.criadoPorId) ?? '—'}
                   </td>
-                  <td className="py-3.5 px-4 align-middle min-w-0">
+                  <td className="py-3.5 px-4 align-middle text-center min-w-0">
                     <div className="text-[#171717] truncate">
                       {userMap.get(ticket.responsavelId) ?? '—'}
                     </div>
@@ -276,7 +276,7 @@ export function TicketsListPage() {
                       Por {userMap.get(ticket.criadoPorId) ?? '—'}
                     </div>
                   </td>
-                  <td className="hidden xl:table-cell py-3.5 px-4 align-middle whitespace-nowrap">
+                  <td className="hidden xl:table-cell py-3.5 px-4 align-middle text-center whitespace-nowrap">
                     <span
                       className="text-xs font-medium"
                       style={{ color: PRIORITY_META[ticket.prioridade].color }}
@@ -284,8 +284,10 @@ export function TicketsListPage() {
                       {PRIORITY_META[ticket.prioridade].label}
                     </span>
                   </td>
-                  <td className="py-3.5 px-4 align-middle whitespace-nowrap">
-                    <StatusIndicator statusId={ticket.statusId} />
+                  <td className="py-3.5 px-4 align-middle text-center whitespace-nowrap">
+                    <div className="inline-flex justify-center">
+                      <StatusIndicator statusId={ticket.statusId} />
+                    </div>
                     <div
                       className="xl:hidden text-[11px] font-medium mt-0.5"
                       style={{ color: PRIORITY_META[ticket.prioridade].color }}
@@ -293,7 +295,7 @@ export function TicketsListPage() {
                       {PRIORITY_META[ticket.prioridade].label}
                     </div>
                   </td>
-                  <td className="py-3.5 px-4 align-middle text-right whitespace-nowrap">
+                  <td className="py-3.5 px-4 align-middle text-center whitespace-nowrap">
                     <div className="inline-flex items-center gap-1">
                       <Link
                         to={`/app/chamados/${ticket.id}`}

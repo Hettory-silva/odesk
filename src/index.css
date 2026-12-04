@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-app-bg: #FAFAFA;
   --color-landing-bg: #F5F7FA;
@@ -26,6 +27,8 @@
 @layer base {
   html {
     font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
     color: var(--color-ink);
     background-color: var(--color-app-bg);
     scroll-behavior: smooth;
@@ -33,10 +36,17 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
   button,
   [role="button"] {
     cursor: pointer;
-    transition-property: color, background-color, border-color, opacity, transform;
+    transition-property: color, background-color, border-color, opacity, transform, translate, scale;
     transition-duration: 180ms;
     transition-timing-function: var(--ease-standard);
   }
@@ -47,7 +57,7 @@
   }
 
   a {
-    transition-property: color, background-color, border-color, opacity, transform;
+    transition-property: color, background-color, border-color, opacity, transform, translate;
     transition-duration: 180ms;
     transition-timing-function: var(--ease-standard);
   }
@@ -172,24 +182,60 @@
   animation-delay: calc(var(--stagger-i, 0) * 32ms);
 }
 
+@keyframes odesk-line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.odesk-line-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: odesk-line-draw 760ms var(--ease-standard) both;
+}
+
 .odesk-sidebar-shell {
-  transition: width 320ms var(--ease-standard);
+  transition: width 380ms var(--ease-standard);
+  will-change: width;
 }
 
 .odesk-sidebar-label {
-  transition: opacity 220ms var(--ease-standard), transform 260ms var(--ease-standard), max-width 320ms var(--ease-standard);
+  transition: opacity 260ms var(--ease-standard), transform 320ms var(--ease-standard), translate 320ms var(--ease-standard), max-width 360ms var(--ease-standard);
 }
 
 .odesk-sidebar-pill {
-  transition: transform 320ms var(--ease-standard), height 240ms var(--ease-standard), opacity 200ms var(--ease-standard);
+  transition: transform 340ms var(--ease-standard), height 260ms var(--ease-standard), opacity 220ms var(--ease-standard);
+  will-change: transform;
 }
 
 .odesk-drawer-backdrop {
-  transition: opacity 300ms var(--ease-standard);
+  transition: opacity 340ms var(--ease-standard);
+  will-change: opacity;
 }
 
 .odesk-drawer-panel {
-  transition: transform 340ms var(--ease-standard);
+  transform: translate3d(-100%, 0, 0);
+  transition: transform 400ms var(--ease-standard);
+  will-change: transform;
+}
+
+.odesk-drawer-panel[data-open="true"] {
+  transform: translate3d(0, 0, 0);
+}
+
+.odesk-drawer-item {
+  opacity: 0;
+  transform: translate3d(-12px, 0, 0);
+  transition: opacity 280ms var(--ease-standard), transform 340ms var(--ease-standard), background-color 180ms var(--ease-standard), color 180ms var(--ease-standard);
+}
+
+.odesk-drawer-panel[data-open="true"] .odesk-drawer-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: calc(80ms + var(--stagger-i, 0) * 35ms), calc(80ms + var(--stagger-i, 0) * 35ms), 0ms, 0ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -200,6 +246,7 @@
   .odesk-page-enter,
   .odesk-stagger,
   .odesk-bar-enter,
+  .odesk-line-draw,
   .odesk-modal-backdrop,
   .odesk-modal-panel,
   .odesk-toast-enter,
@@ -212,6 +259,7 @@
   .odesk-sidebar-pill,
   .odesk-drawer-backdrop,
   .odesk-drawer-panel,
+  .odesk-drawer-item,
   button,
   [role="button"],
   a,

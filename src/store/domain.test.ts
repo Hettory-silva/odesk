@@ -15,6 +15,7 @@ import {
   deleteLocal,
   deleteObjeto,
   getDashboardMetrics,
+  getTicketTimelineSeries,
 } from './domain';
 
 describe('O-Desk domain engine', () => {
@@ -274,5 +275,18 @@ describe('O-Desk domain engine', () => {
 
     const invalid = updateTicket(db, admin, ticket.id, { responsavelId: 9999 });
     expect(invalid.ok).toBe(false);
+  });
+
+  test('getTicketTimelineSeries retorna série ordenada acumulada de abertos e concluídos', () => {
+    const db = createSeedDatabase();
+    const series = getTicketTimelineSeries(db);
+    expect(series.length).toBeGreaterThanOrEqual(5);
+    const last = series.at(-1)!;
+    expect(last.abertosAcumulados).toBe(10);
+    expect(last.concluidosAcumulados).toBe(3);
+    for (let i = 1; i < series.length; i++) {
+      expect(series[i].dateKey > series[i - 1].dateKey).toBe(true);
+      expect(series[i].abertosAcumulados).toBeGreaterThanOrEqual(series[i - 1].abertosAcumulados);
+    }
   });
 });

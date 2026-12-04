@@ -77,4 +77,16 @@ describe('AppShell e DashboardPage', () => {
       'true'
     );
   });
+
+  test('alterna o gráfico principal entre barras por prédio e evolução em linha', async () => {
+    const user = userEvent.setup();
+    renderDashboardApp(1);
+
+    expect(screen.getByText(/Volume de chamados por prédio/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /^Evolução$/i }));
+    expect(screen.getByRole('img', { name: /Gráfico de evolução de chamados/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /^Por prédio$/i }));
+    expect(screen.getByText(/Volume de chamados por prédio/i)).toBeInTheDocument();
+  });
 });

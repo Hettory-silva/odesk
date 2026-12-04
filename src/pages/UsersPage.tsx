@@ -190,7 +190,7 @@ export function UsersPage() {
             aria-label="Filtrar por perfil"
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
-            className="w-full h-9 pl-3 pr-8 rounded-lg appearance-none bg-[#FAFAFA] border border-black/[0.1] text-sm text-[#171717] focus:bg-white focus:outline-none focus:border-[#1D35B3]"
+            className="w-full h-9 px-8 rounded-lg appearance-none bg-[#FAFAFA] border border-black/[0.1] text-sm text-center text-[#171717] focus:bg-white focus:outline-none focus:border-[#1D35B3]"
           >
             <option value="">Todos os perfis</option>
             <option value="9">Admin</option>
@@ -211,10 +211,10 @@ export function UsersPage() {
           <thead>
             <tr className="bg-[#FAFAFA] border-b border-black/[0.08] text-xs font-medium text-[#525252]">
               <th className="py-3 px-4 font-medium w-[220px]">Usuário</th>
-              <th className="hidden lg:table-cell py-3 px-4 font-medium w-[92px]">RM</th>
+              <th className="hidden lg:table-cell py-3 px-4 font-medium text-center w-[92px]">RM</th>
               <th className="py-3 px-4 font-medium">E-mail</th>
-              <th className="py-3 px-4 font-medium w-[112px]">Perfil</th>
-              <th className="py-3 px-4 font-medium text-right w-[116px]">Ações</th>
+              <th className="py-3 px-4 font-medium text-center w-[112px]">Perfil</th>
+              <th className="py-3 px-4 font-medium text-center w-[116px]">Ações</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-black/[0.06] text-sm">
@@ -239,18 +239,18 @@ export function UsersPage() {
                       </div>
                     </div>
                   </td>
-                  <td className="hidden lg:table-cell py-3.5 px-4 align-middle font-mono text-xs tabular-nums text-[#525252] whitespace-nowrap">
+                  <td className="hidden lg:table-cell py-3.5 px-4 align-middle text-center font-mono text-xs tabular-nums text-[#525252] whitespace-nowrap">
                     {u.rm}
                   </td>
                   <td className="py-3.5 px-4 align-middle text-[#525252] truncate" title={u.email}>
                     {u.email}
                   </td>
-                  <td className="py-3.5 px-4 align-middle whitespace-nowrap">
+                  <td className="py-3.5 px-4 align-middle text-center whitespace-nowrap">
                     <span className="font-mono text-xs text-[#525252]">
                       {ROLE_META[u.nivel].label}
                     </span>
                   </td>
-                  <td className="py-3.5 px-4 align-middle text-right whitespace-nowrap">
+                  <td className="py-3.5 px-4 align-middle text-center whitespace-nowrap">
                     <div className="inline-flex items-center gap-1">
                       <button
                         type="button"

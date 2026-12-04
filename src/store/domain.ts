@@ -9,6 +9,7 @@ import type {
   Predio,
   Prioridade,
   StatusId,
+  TimelinePoint,
   User,
   UserRole,
 } from '../types/odesk';
@@ -752,4 +753,59 @@ export function getDashboardMetrics(db: OdeskDatabase): DashboardMetrics {
     taxaResolucao,
     porPredio,
   };
+}
+
+function toDateKey(iso: string): string | null {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return null;
+  const y = date.getUTCFullYear();
+  const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(date.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function getTicketTimelineSeries(db: OdeskDatabase): TimelinePoint[] {
+  if (db.ocorrencias.length === 0) return [];
+
+  const buckets = new Map<string, { abertos: number; concluidos: number }>();
+
+  const ensureBucket = (key: string) => {
+    const existing = buckets.get(key);
+    if (existing) return existing;
+    const created = { abertos: 0, concluidos: 0 };
+    buckets.set(key, created);
+    return created;
+  };
+
+  for (const ticket of db.ocorrencias) {
+    const createdKey = toDateKey(ticket.createdAt);
+    if (createdKey) {
+      ensureBucket(createdKey).abertos += 1;
+    }
+    if (ticket.statusId === 4) {
+      const doneKey = toDateKey(ticket.updatedAt) ?? createdKey;
+      if (doneKey) {
+        ensureBucket(doneKey).concluidos += 1;
+      }
+    }
+  }
+
+  const sortedKeys = Array.from(buckets.keys()).sort();
+  let abertosAcumulados = 0;
+  let concluidosAcumulados = 0;
+
+  return sortedKeys.map((dateKey) => {
+    const bucket = buckets.get(dateKey)!;
+    abertosAcumulados += bucket.abertos;
+    concluidosAcumulados += bucket.concluidos;
+    const [, month, day] = dateKey.split('-');
+    return {
+      dateKey,
+      label: `${day}/${month}`,
+      abertosDia: bucket.abertos,
+      concluidosDia: bucket.concluidos,
+      abertosAcumulados,
+      concluidosAcumulados,
+    };
+  });
 }

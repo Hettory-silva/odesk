@@ -328,9 +328,8 @@ export function AppShell() {
           aria-hidden="true"
         />
         <aside
-          className={`relative z-10 w-[272px] max-w-[85vw] bg-white border-r border-black/[0.08] shadow-[0_8px_24px_rgba(0,0,0,0.12)] flex flex-col odesk-drawer-panel ${
-            mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
-          }`}
+          data-open={mobileMenuOpen ? 'true' : 'false'}
+          className="relative z-10 w-[272px] max-w-[85vw] bg-white border-r border-black/[0.08] shadow-[0_8px_24px_rgba(0,0,0,0.12)] flex flex-col odesk-drawer-panel"
         >
           <div className="h-[60px] px-5 flex items-center justify-between border-b border-black/[0.08]">
             <OdeskLogo size="sm" />
@@ -347,7 +346,7 @@ export function AppShell() {
           <div className="px-3 py-4 flex-1 overflow-y-auto">
             <div className="px-3 pb-2 text-xs text-[#737373]">Operação</div>
             <nav className="space-y-1" aria-label="Menu mobile operação">
-              {operacaoItems.map((item) => {
+              {operacaoItems.map((item, idx) => {
                 const Icon = item.icon;
                 return (
                   <NavLink
@@ -355,7 +354,8 @@ export function AppShell() {
                     to={item.to}
                     end={item.end}
                     tabIndex={mobileMenuOpen ? 0 : -1}
-                    className={mobileNavLinkClass}
+                    style={{ ['--stagger-i' as string]: idx }}
+                    className={({ isActive }) => `odesk-drawer-item ${mobileNavLinkClass({ isActive })}`}
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {({ isActive }) => (
@@ -378,7 +378,7 @@ export function AppShell() {
 
             <div className="px-3 pt-6 pb-2 text-xs text-[#737373]">Gestão</div>
             <nav className="space-y-1" aria-label="Menu mobile gestão">
-              {gestaoItems.map((item) => {
+              {gestaoItems.map((item, idx) => {
                 const Icon = item.icon;
                 return (
                   <NavLink
@@ -386,7 +386,8 @@ export function AppShell() {
                     to={item.to}
                     end={item.end}
                     tabIndex={mobileMenuOpen ? 0 : -1}
-                    className={mobileNavLinkClass}
+                    style={{ ['--stagger-i' as string]: operacaoItems.length + idx }}
+                    className={({ isActive }) => `odesk-drawer-item ${mobileNavLinkClass({ isActive })}`}
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {({ isActive }) => (

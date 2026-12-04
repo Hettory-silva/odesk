@@ -1,14 +1,20 @@
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Plus } from 'lucide-react';
 import { useOdesk } from '../context/OdeskContext';
-import { getDashboardMetrics } from '../store/domain';
+import { getDashboardMetrics, getTicketTimelineSeries } from '../store/domain';
 import { ProtocolCode } from '../components/ui/ProtocolCode';
 import { StatusIndicator } from '../components/ui/StatusIndicator';
+import { TicketsLineChart } from '../components/dashboard/TicketsLineChart';
 import { formatDate, STATUS_META } from '../utils/format';
+
+type ChartMode = 'predios' | 'evolucao';
 
 export function DashboardPage() {
   const { db, currentUser } = useOdesk();
+  const [chartMode, setChartMode] = useState<ChartMode>('predios');
   const metrics = getDashboardMetrics(db);
+  const timelineSeries = useMemo(() => getTicketTimelineSeries(db), [db]);
 
   const emAbertoAtivo = metrics.emAnalise + metrics.emAndamento;
   const maxPorPredio = Math.max(1, ...metrics.porPredio.map((p) => p.total));
@@ -51,10 +57,11 @@ export function DashboardPage() {
           style={{ ['--stagger-i' as string]: 0 }}
           className="odesk-stagger rounded-xl bg-white border border-black/[0.08] p-5"
         >
-          <div className="text-[13px] text-[#525252]">Total de chamados</div>
+          <div className="text-[13px] font-medium text-[#525252]">Total de chamados</div>
           <div
             data-testid="kpi-total"
-            className="text-[30px] font-medium leading-none tabular-nums text-[#171717] mt-3"
+            style={{ fontFamily: 'var(--font-display)' }}
+            className="text-[32px] font-semibold tracking-[-0.03em] leading-none tabular-nums text-[#171717] mt-3"
           >
             {metrics.total}
           </div>
@@ -67,10 +74,11 @@ export function DashboardPage() {
           style={{ ['--stagger-i' as string]: 1 }}
           className="odesk-stagger rounded-xl bg-white border border-black/[0.08] p-5"
         >
-          <div className="text-[13px] text-[#525252]">Pendentes</div>
+          <div className="text-[13px] font-medium text-[#525252]">Pendentes</div>
           <div
             data-testid="kpi-pendentes"
-            className="text-[30px] font-medium leading-none tabular-nums text-[#171717] mt-3"
+            style={{ fontFamily: 'var(--font-display)' }}
+            className="text-[32px] font-semibold tracking-[-0.03em] leading-none tabular-nums text-[#171717] mt-3"
           >
             {metrics.pendentes}
           </div>
@@ -81,10 +89,11 @@ export function DashboardPage() {
           style={{ ['--stagger-i' as string]: 2 }}
           className="odesk-stagger rounded-xl bg-white border border-black/[0.08] p-5"
         >
-          <div className="text-[13px] text-[#525252]">Em análise e andamento</div>
+          <div className="text-[13px] font-medium text-[#525252]">Em análise e andamento</div>
           <div
             data-testid="kpi-andamento"
-            className="text-[30px] font-medium leading-none tabular-nums text-[#171717] mt-3"
+            style={{ fontFamily: 'var(--font-display)' }}
+            className="text-[32px] font-semibold tracking-[-0.03em] leading-none tabular-nums text-[#171717] mt-3"
           >
             {emAbertoAtivo}
           </div>
@@ -97,10 +106,11 @@ export function DashboardPage() {
           style={{ ['--stagger-i' as string]: 3 }}
           className="odesk-stagger rounded-xl bg-white border border-black/[0.08] p-5"
         >
-          <div className="text-[13px] text-[#525252]">Concluídos</div>
+          <div className="text-[13px] font-medium text-[#525252]">Concluídos</div>
           <div
             data-testid="kpi-concluidas"
-            className="text-[30px] font-medium leading-none tabular-nums text-[#171717] mt-3"
+            style={{ fontFamily: 'var(--font-display)' }}
+            className="text-[32px] font-semibold tracking-[-0.03em] leading-none tabular-nums text-[#171717] mt-3"
           >
             {metrics.concluidas}
           </div>
@@ -113,106 +123,144 @@ export function DashboardPage() {
       {/* Asymmetric 2/3 Primary Chart + 1/3 Recent Queue */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <section className="lg:col-span-8 rounded-xl bg-white border border-black/[0.08] p-6 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-medium text-[#171717]">
-                Volume de chamados por prédio
+                {chartMode === 'predios'
+                  ? 'Volume de chamados por prédio'
+                  : 'Evolução de chamados no período'}
               </h2>
               <p className="text-xs text-[#737373] mt-0.5">
-                Distribuição segmentada por etapa de atendimento
+                {chartMode === 'predios'
+                  ? 'Distribuição segmentada por etapa de atendimento'
+                  : 'Curva acumulada de chamados abertos e concluídos'}
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-4 text-xs text-[#525252]">
-              {([1, 2, 3, 4] as const).map((statusId) => (
-                <span key={statusId} className="inline-flex items-center gap-1.5">
-                  <span
-                    className="w-2 h-2 rounded-full"
-                    style={{ backgroundColor: STATUS_META[statusId].dotColor }}
-                    aria-hidden="true"
-                  />
-                  <span>{STATUS_META[statusId].label}</span>
-                </span>
-              ))}
+
+            <div className="inline-flex items-center rounded-lg bg-[#F4F4F5] p-1 border border-black/[0.06]">
+              <button
+                type="button"
+                onClick={() => setChartMode('predios')}
+                className={`h-7 px-3 rounded-md text-xs font-medium ${
+                  chartMode === 'predios'
+                    ? 'bg-white text-[#171717] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                    : 'text-[#525252] hover:text-[#171717]'
+                }`}
+              >
+                Por prédio
+              </button>
+              <button
+                type="button"
+                onClick={() => setChartMode('evolucao')}
+                className={`h-7 px-3 rounded-md text-xs font-medium ${
+                  chartMode === 'evolucao'
+                    ? 'bg-white text-[#171717] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                    : 'text-[#525252] hover:text-[#171717]'
+                }`}
+              >
+                Evolução
+              </button>
             </div>
           </div>
 
-          <div className="space-y-5 pt-2">
-            {metrics.porPredio.map((item, idx) => {
-              const barWidthPct = Math.round((item.total / maxPorPredio) * 100);
-              const seg = (count: number) =>
-                item.total === 0 ? 0 : (count / item.total) * 100;
+          {chartMode === 'predios' ? (
+            <div key="predios" className="odesk-page-enter space-y-5">
+              <div className="flex flex-wrap items-center gap-4 text-xs text-[#525252]">
+                {([1, 2, 3, 4] as const).map((statusId) => (
+                  <span key={statusId} className="inline-flex items-center gap-1.5">
+                    <span
+                      className="w-2 h-2 rounded-full"
+                      style={{ backgroundColor: STATUS_META[statusId].dotColor }}
+                      aria-hidden="true"
+                    />
+                    <span>{STATUS_META[statusId].label}</span>
+                  </span>
+                ))}
+              </div>
 
-              return (
-                <div key={item.predioId} className="space-y-2">
-                  <div className="flex items-baseline justify-between gap-3 text-sm">
-                    <span className="font-medium text-[#171717] truncate">
-                      {item.predioNome}
-                    </span>
-                    <span className="font-mono text-xs tabular-nums text-[#525252] shrink-0">
-                      {item.total} {item.total === 1 ? 'chamado' : 'chamados'}
-                    </span>
-                  </div>
+              <div className="space-y-5 pt-1">
+                {metrics.porPredio.map((item, idx) => {
+                  const barWidthPct = Math.round((item.total / maxPorPredio) * 100);
+                  const seg = (count: number) =>
+                    item.total === 0 ? 0 : (count / item.total) * 100;
 
-                  <div className="h-7 w-full rounded-md bg-[#F4F4F5] p-1 flex items-center">
-                    {item.total > 0 ? (
-                      <div
-                        className="h-full rounded-[4px] overflow-hidden flex odesk-bar-enter"
-                        style={{
-                          width: `${Math.max(barWidthPct, 8)}%`,
-                          ['--stagger-i' as string]: idx,
-                        }}
-                        aria-label={`${item.predioNome}: ${item.total} chamados`}
-                      >
-                        {item.pendentes > 0 ? (
+                  return (
+                    <div key={item.predioId} className="space-y-2">
+                      <div className="flex items-baseline justify-between gap-3 text-sm">
+                        <span className="font-medium text-[#171717] truncate">
+                          {item.predioNome}
+                        </span>
+                        <span className="font-mono text-xs tabular-nums text-[#525252] shrink-0">
+                          {item.total} {item.total === 1 ? 'chamado' : 'chamados'}
+                        </span>
+                      </div>
+
+                      <div className="h-7 w-full rounded-md bg-[#F4F4F5] p-1 flex items-center">
+                        {item.total > 0 ? (
                           <div
+                            className="h-full rounded-[4px] overflow-hidden flex odesk-bar-enter"
                             style={{
-                              width: `${seg(item.pendentes)}%`,
-                              backgroundColor: STATUS_META[1].dotColor,
+                              width: `${Math.max(barWidthPct, 8)}%`,
+                              ['--stagger-i' as string]: idx,
                             }}
-                            title={`Pendente: ${item.pendentes}`}
-                          />
-                        ) : null}
-                        {item.emAnalise > 0 ? (
-                          <div
-                            style={{
-                              width: `${seg(item.emAnalise)}%`,
-                              backgroundColor: STATUS_META[2].dotColor,
-                            }}
-                            title={`Em análise: ${item.emAnalise}`}
-                          />
-                        ) : null}
-                        {item.emAndamento > 0 ? (
-                          <div
-                            style={{
-                              width: `${seg(item.emAndamento)}%`,
-                              backgroundColor: STATUS_META[3].dotColor,
-                            }}
-                            title={`Em andamento: ${item.emAndamento}`}
-                          />
-                        ) : null}
-                        {item.concluidas > 0 ? (
-                          <div
-                            style={{
-                              width: `${seg(item.concluidas)}%`,
-                              backgroundColor: STATUS_META[4].dotColor,
-                            }}
-                            title={`Concluída: ${item.concluidas}`}
-                          />
+                            aria-label={`${item.predioNome}: ${item.total} chamados`}
+                          >
+                            {item.pendentes > 0 ? (
+                              <div
+                                style={{
+                                  width: `${seg(item.pendentes)}%`,
+                                  backgroundColor: STATUS_META[1].dotColor,
+                                }}
+                                title={`Pendente: ${item.pendentes}`}
+                              />
+                            ) : null}
+                            {item.emAnalise > 0 ? (
+                              <div
+                                style={{
+                                  width: `${seg(item.emAnalise)}%`,
+                                  backgroundColor: STATUS_META[2].dotColor,
+                                }}
+                                title={`Em análise: ${item.emAnalise}`}
+                              />
+                            ) : null}
+                            {item.emAndamento > 0 ? (
+                              <div
+                                style={{
+                                  width: `${seg(item.emAndamento)}%`,
+                                  backgroundColor: STATUS_META[3].dotColor,
+                                }}
+                                title={`Em andamento: ${item.emAndamento}`}
+                              />
+                            ) : null}
+                            {item.concluidas > 0 ? (
+                              <div
+                                style={{
+                                  width: `${seg(item.concluidas)}%`,
+                                  backgroundColor: STATUS_META[4].dotColor,
+                                }}
+                                title={`Concluída: ${item.concluidas}`}
+                              />
+                            ) : null}
+                          </div>
                         ) : null}
                       </div>
-                    ) : null}
-                  </div>
 
-                  <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs tabular-nums text-[#737373]">
-                    <span>Pendente: {item.pendentes}</span>
-                    <span>Análise: {item.emAnalise}</span>
-                    <span>Andamento: {item.emAndamento}</span>
-                    <span>Concluída: {item.concluidas}</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                      <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs tabular-nums text-[#737373]">
+                        <span>Pendente: {item.pendentes}</span>
+                        <span>Análise: {item.emAnalise}</span>
+                        <span>Andamento: {item.emAndamento}</span>
+                        <span>Concluída: {item.concluidas}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <div key="evolucao" className="odesk-page-enter">
+              <TicketsLineChart series={timelineSeries} />
+            </div>
+          )}
 
           <div className="pt-4 border-t border-black/[0.08] grid grid-cols-2 sm:grid-cols-4 gap-3">
             {([1, 2, 3, 4] as const).map((statusId) => {

@@ -93,3 +93,12 @@ export interface DashboardMetrics {
   taxaResolucao: number;
   porPredio: PredioMetric[];
 }
+
+export interface TimelinePoint {
+  dateKey: string;
+  label: string;
+  abertosDia: number;
+  concluidosDia: number;
+  abertosAcumulados: number;
+  concluidosAcumulados: number;
+}

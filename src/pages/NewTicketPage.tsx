@@ -71,7 +71,7 @@ export function NewTicketPage() {
   };
 
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="max-w-2xl mx-auto space-y-6">
       <div className="space-y-2">
         <Link
           to="/app/chamados"
