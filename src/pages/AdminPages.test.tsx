@@ -67,4 +67,19 @@ describe('UsersPage e InfrastructurePage', () => {
     await user.click(screen.getByRole('button', { name: /Excluir prédio Etec Alberto Feres/i }));
     expect(screen.getByRole('alert')).toHaveTextContent(/locais vinculados/i);
   });
+
+  test('InfrastructurePage sai do modo edição se o prédio em edição for excluído', async () => {
+    const user = userEvent.setup();
+    renderAdminApp('/app/infraestrutura', 1);
+
+    await user.type(screen.getByLabelText(/Nome do prédio/i), 'Bloco Temporário');
+    await user.click(screen.getByRole('button', { name: /Adicionar prédio/i }));
+
+    await user.click(screen.getByRole('button', { name: /Editar prédio Bloco Temporário/i }));
+    expect(screen.getByRole('button', { name: /Salvar prédio/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Excluir prédio Bloco Temporário/i }));
+    expect(screen.getByRole('button', { name: /Adicionar prédio/i })).toBeInTheDocument();
+    expect(screen.getByLabelText(/Nome do prédio/i)).toHaveValue('');
+  });
 });

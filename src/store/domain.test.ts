@@ -9,6 +9,8 @@ import {
   createUser,
   updateUser,
   deleteUser,
+  updateLocal,
+  updateObjeto,
   deletePredio,
   deleteLocal,
   deleteObjeto,
@@ -223,5 +225,54 @@ describe('O-Desk domain engine', () => {
     expect(metrics.pendentes + metrics.emAnalise + metrics.emAndamento + metrics.concluidas).toBe(10);
     expect(metrics.taxaResolucao).toBe(Math.round((metrics.concluidas / metrics.total) * 100));
     expect(metrics.porPredio).toHaveLength(3);
+  });
+
+  test('updateLocal valida FKs e sincroniza predioId dos chamados vinculados ao mover local', () => {
+    const db = createSeedDatabase();
+    const admin = db.users.find((u) => u.nivel === 9)!;
+    const local = db.locais[0];
+
+    expect(
+      updateLocal(db, admin, local.id, { nome: local.nome, predioId: 999, responsavelId: local.responsavelId }).ok
+    ).toBe(false);
+    expect(
+      updateLocal(db, admin, local.id, { nome: local.nome, predioId: local.predioId, responsavelId: 999 }).ok
+    ).toBe(false);
+
+    const moved = updateLocal(db, admin, local.id, {
+      nome: local.nome,
+      predioId: 3,
+      responsavelId: local.responsavelId,
+    });
+    expect(moved.ok).toBe(true);
+    if (moved.ok) {
+      const linkedTickets = moved.data.db.ocorrencias.filter((o) => o.localId === local.id);
+      expect(linkedTickets.length).toBeGreaterThan(0);
+      expect(linkedTickets.every((o) => o.predioId === 3)).toBe(true);
+    }
+  });
+
+  test('updateObjeto valida localId e bloqueia mover objeto vinculado a chamados para outro local', () => {
+    const db = createSeedDatabase();
+    const admin = db.users.find((u) => u.nivel === 9)!;
+    const ticket = db.ocorrencias[0];
+    const objeto = db.objetos.find((o) => o.id === ticket.objetoId)!;
+    const outroLocal = db.locais.find((l) => l.id !== objeto.localId)!;
+
+    expect(updateObjeto(db, admin, objeto.id, { nome: objeto.nome, localId: 999 }).ok).toBe(false);
+    const moveBlocked = updateObjeto(db, admin, objeto.id, { nome: objeto.nome, localId: outroLocal.id });
+    expect(moveBlocked.ok).toBe(false);
+    if (!moveBlocked.ok) {
+      expect(moveBlocked.error).toMatch(/chamados vinculados/i);
+    }
+  });
+
+  test('updateTicket rejeita responsavelId inexistente', () => {
+    const db = createSeedDatabase();
+    const admin = db.users.find((u) => u.nivel === 9)!;
+    const ticket = db.ocorrencias[0];
+
+    const invalid = updateTicket(db, admin, ticket.id, { responsavelId: 9999 });
+    expect(invalid.ok).toBe(false);
   });
 });

@@ -1,4 +1,4 @@
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { OdeskProvider } from '../context/OdeskContext';
@@ -93,5 +93,37 @@ describe('Fluxo de Chamados', () => {
     await user.type(screen.getByLabelText(/Novo comentário/i), 'Peça de reposição solicitada');
     await user.click(screen.getByRole('button', { name: /Enviar comentário/i }));
     expect(screen.getByText('Peça de reposição solicitada')).toBeInTheDocument();
+  });
+
+  test('TicketDetailPage permite editar Prédio, Local e Objeto em cascata', async () => {
+    const user = userEvent.setup();
+    renderTicketsApp('/app/chamados/101', 1);
+
+    await user.selectOptions(screen.getByLabelText(/^Prédio$/i), '3');
+    await user.selectOptions(screen.getByLabelText(/^Local$/i), '9');
+    await user.selectOptions(screen.getByLabelText(/^Objeto$/i), '19');
+    await user.click(screen.getByRole('button', { name: /Salvar alterações/i }));
+
+    expect(screen.getAllByText('Auditório Principal').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Ar-condicionado').length).toBeGreaterThan(0);
+  });
+
+  test('TicketsListPage limpa filtro de status quando searchParams da URL é limpo', async () => {
+    const user = userEvent.setup();
+    window.localStorage.setItem(SESSION_STORAGE_KEY, '1');
+    render(
+      <OdeskProvider>
+        <MemoryRouter initialEntries={['/app/chamados?status=4']}>
+          <Link to="/app/chamados">Limpar rota</Link>
+          <Routes>
+            <Route path="/app/chamados" element={<TicketsListPage />} />
+          </Routes>
+        </MemoryRouter>
+      </OdeskProvider>
+    );
+
+    expect(screen.queryByText(/Trinco da janela quebrado/i)).not.toBeInTheDocument();
+    await user.click(screen.getByText('Limpar rota'));
+    expect(screen.getAllByText(/Trinco da janela quebrado/i).length).toBeGreaterThan(0);
   });
 });

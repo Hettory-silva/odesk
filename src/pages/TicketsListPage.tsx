@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Eye, Plus, Search, Trash2 } from 'lucide-react';
 import { useOdesk } from '../context/OdeskContext';
@@ -19,6 +19,10 @@ export function TicketsListPage() {
 
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>(initialStatus);
+
+  useEffect(() => {
+    setStatusFilter(searchParams.get('status') ?? '');
+  }, [searchParams]);
   const [predioFilter, setPredioFilter] = useState<string>('');
   const [prioFilter, setPrioFilter] = useState<string>('');
   const [scopeFilter, setScopeFilter] = useState<ScopeFilter>('all');

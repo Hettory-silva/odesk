@@ -163,6 +163,9 @@ export function updateTicket(
   if (patch.responsavelId !== undefined && patch.responsavelId !== existing.responsavelId && actor.nivel !== 9) {
     return { ok: false, error: 'Apenas administradores podem reatribuir o responsável.' };
   }
+  if (patch.responsavelId !== undefined && !db.users.some((u) => u.id === patch.responsavelId)) {
+    return { ok: false, error: 'Selecione um responsável válido.' };
+  }
 
   const nextLocalId = patch.localId ?? existing.localId;
   const local = db.locais.find((l) => l.id === nextLocalId);
@@ -576,6 +579,12 @@ export function updateLocal(
   if (!existing) return { ok: false, error: 'Local não encontrado.' };
   const nome = patch.nome.trim();
   if (!nome) return { ok: false, error: 'Informe o nome do local.' };
+  if (!db.predios.some((p) => p.id === patch.predioId)) {
+    return { ok: false, error: 'Selecione um prédio válido.' };
+  }
+  if (!db.users.some((u) => u.id === patch.responsavelId)) {
+    return { ok: false, error: 'Selecione um responsável válido.' };
+  }
 
   const local: Local = {
     ...existing,
@@ -584,10 +593,21 @@ export function updateLocal(
     responsavelId: patch.responsavelId,
   };
 
+  const nextOcorrencias =
+    patch.predioId !== existing.predioId
+      ? db.ocorrencias.map((o) =>
+          o.localId === localId ? { ...o, predioId: patch.predioId } : o
+        )
+      : db.ocorrencias;
+
   return {
     ok: true,
     data: {
-      db: { ...db, locais: db.locais.map((l) => (l.id === localId ? local : l)) },
+      db: {
+        ...db,
+        locais: db.locais.map((l) => (l.id === localId ? local : l)),
+        ocorrencias: nextOcorrencias,
+      },
       local,
     },
   };
@@ -659,6 +679,18 @@ export function updateObjeto(
   if (!existing) return { ok: false, error: 'Objeto não encontrado.' };
   const nome = patch.nome.trim();
   if (!nome) return { ok: false, error: 'Informe o nome do objeto.' };
+  if (!db.locais.some((l) => l.id === patch.localId)) {
+    return { ok: false, error: 'Selecione um local válido.' };
+  }
+  if (
+    patch.localId !== existing.localId &&
+    db.ocorrencias.some((o) => o.objetoId === objetoId)
+  ) {
+    return {
+      ok: false,
+      error: 'Não é possível mover este objeto para outro local pois existem chamados vinculados a ele.',
+    };
+  }
 
   const objeto: Objeto = { ...existing, nome, localId: patch.localId };
   return {

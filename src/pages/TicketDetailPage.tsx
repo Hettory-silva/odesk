@@ -32,6 +32,9 @@ export function TicketDetailPage() {
   const [descricao, setDescricao] = useState(ticket?.descricao ?? '');
   const [statusId, setStatusId] = useState<StatusId>(ticket?.statusId ?? 1);
   const [prioridade, setPrioridade] = useState<Prioridade>(ticket?.prioridade ?? 'media');
+  const [predioId, setPredioId] = useState<string>(ticket ? String(ticket.predioId) : '');
+  const [localId, setLocalId] = useState<string>(ticket ? String(ticket.localId) : '');
+  const [objetoId, setObjetoId] = useState<string>(ticket ? String(ticket.objetoId) : '');
   const [responsavelId, setResponsavelId] = useState<number>(ticket?.responsavelId ?? 0);
   const [commentText, setCommentText] = useState('');
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -42,10 +45,22 @@ export function TicketDetailPage() {
     setDescricao(ticket.descricao);
     setStatusId(ticket.statusId);
     setPrioridade(ticket.prioridade);
+    setPredioId(String(ticket.predioId));
+    setLocalId(String(ticket.localId));
+    setObjetoId(String(ticket.objetoId));
     setResponsavelId(ticket.responsavelId);
   }, [ticket]);
 
   const userMap = useMemo(() => new Map(db.users.map((u) => [u.id, u])), [db.users]);
+  const locaisFiltrados = useMemo(
+    () => (predioId ? db.locais.filter((l) => l.predioId === Number(predioId)) : []),
+    [db.locais, predioId]
+  );
+  const objetosFiltrados = useMemo(
+    () => (localId ? db.objetos.filter((o) => o.localId === Number(localId)) : []),
+    [db.objetos, localId]
+  );
+  const localSemObjetos = Boolean(localId && objetosFiltrados.length === 0);
 
   if (!ticket) {
     return (
@@ -76,6 +91,21 @@ export function TicketDetailPage() {
   const allowComment = canCommentOnTicket(currentUser, ticket);
   const isAdmin = currentUser?.nivel === 9;
 
+  const handlePredioChange = (nextPredioId: string) => {
+    setPredioId(nextPredioId);
+    setLocalId('');
+    setObjetoId('');
+  };
+
+  const handleLocalChange = (nextLocalId: string) => {
+    setLocalId(nextLocalId);
+    setObjetoId('');
+    const nextLocal = db.locais.find((l) => l.id === Number(nextLocalId));
+    if (nextLocal) {
+      setResponsavelId(nextLocal.responsavelId);
+    }
+  };
+
   const handleSave = (event: FormEvent) => {
     event.preventDefault();
     updateTicket(ticket.id, {
@@ -83,6 +113,9 @@ export function TicketDetailPage() {
       descricao,
       statusId,
       prioridade,
+      predioId: Number(predioId),
+      localId: Number(localId),
+      objetoId: Number(objetoId),
       responsavelId: isAdmin ? responsavelId : undefined,
     });
   };
@@ -190,6 +223,70 @@ export function TicketDetailPage() {
                     </select>
                   </div>
 
+                  <div className="space-y-1.5">
+                    <label htmlFor="edit-predio" className="block text-sm text-[#171717]">
+                      Prédio
+                    </label>
+                    <select
+                      id="edit-predio"
+                      required
+                      value={predioId}
+                      onChange={(e) => handlePredioChange(e.target.value)}
+                      className="w-full h-10 px-3 rounded-lg bg-[#FAFAFA] border border-black/[0.12] text-sm text-[#171717] focus:bg-white focus:outline-none focus:border-[#1D35B3]"
+                    >
+                      <option value="">Selecionar prédio</option>
+                      {db.predios.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.nome}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label htmlFor="edit-local" className="block text-sm text-[#171717]">
+                      Local
+                    </label>
+                    <select
+                      id="edit-local"
+                      required
+                      disabled={!predioId}
+                      value={localId}
+                      onChange={(e) => handleLocalChange(e.target.value)}
+                      className="w-full h-10 px-3 rounded-lg bg-[#FAFAFA] border border-black/[0.12] text-sm text-[#171717] disabled:bg-[#F4F4F5] focus:bg-white focus:outline-none focus:border-[#1D35B3]"
+                    >
+                      <option value="">Selecionar local</option>
+                      {locaisFiltrados.map((l) => (
+                        <option key={l.id} value={l.id}>
+                          {l.nome}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="space-y-1.5 sm:col-span-2">
+                    <label htmlFor="edit-objeto" className="block text-sm text-[#171717]">
+                      Objeto
+                    </label>
+                    <select
+                      id="edit-objeto"
+                      required
+                      disabled={!localId || localSemObjetos}
+                      value={objetoId}
+                      onChange={(e) => setObjetoId(e.target.value)}
+                      className="w-full h-10 px-3 rounded-lg bg-[#FAFAFA] border border-black/[0.12] text-sm text-[#171717] disabled:bg-[#F4F4F5] focus:bg-white focus:outline-none focus:border-[#1D35B3]"
+                    >
+                      <option value="">
+                        {localSemObjetos ? 'Nenhum objeto neste local' : 'Selecionar objeto'}
+                      </option>
+                      {objetosFiltrados.map((o) => (
+                        <option key={o.id} value={o.id}>
+                          {o.nome}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
                   {isAdmin ? (
                     <div className="space-y-1.5 sm:col-span-2">
                       <label htmlFor="edit-responsavel" className="block text-sm text-[#171717]">
@@ -242,7 +339,8 @@ export function TicketDetailPage() {
                 <div className="flex justify-end">
                   <button
                     type="submit"
-                    className="h-9 px-4 rounded-lg bg-[#1D35B3] hover:bg-[#16298E] text-white text-sm font-medium transition-colors duration-150"
+                    disabled={!predioId || !localId || !objetoId || localSemObjetos}
+                    className="h-9 px-4 rounded-lg bg-[#1D35B3] hover:bg-[#16298E] disabled:opacity-45 disabled:cursor-not-allowed text-white text-sm font-medium transition-colors duration-150"
                   >
                     Salvar alterações
                   </button>

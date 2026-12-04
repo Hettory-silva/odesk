@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Navigate } from 'react-router-dom';
 import { Pencil, Trash2 } from 'lucide-react';
@@ -42,6 +42,26 @@ export function InfrastructurePage() {
   const [objetoLocalId, setObjetoLocalId] = useState<string>(String(db.locais[0]?.id ?? ''));
   const [editingObjetoId, setEditingObjetoId] = useState<number | null>(null);
 
+  const responsaveis = useMemo(() => db.users.filter((u) => u.nivel >= 8), [db.users]);
+
+  useEffect(() => {
+    if (!db.predios.some((p) => String(p.id) === localPredioId)) {
+      setLocalPredioId(String(db.predios[0]?.id ?? ''));
+    }
+  }, [db.predios, localPredioId]);
+
+  useEffect(() => {
+    if (!responsaveis.some((u) => String(u.id) === localRespId)) {
+      setLocalRespId(String(responsaveis[0]?.id ?? ''));
+    }
+  }, [responsaveis, localRespId]);
+
+  useEffect(() => {
+    if (!db.locais.some((l) => String(l.id) === objetoLocalId)) {
+      setObjetoLocalId(String(db.locais[0]?.id ?? ''));
+    }
+  }, [db.locais, objetoLocalId]);
+
   if (!canManageInfrastructure(currentUser)) {
     return <Navigate to="/app/dashboard" replace />;
   }
@@ -63,7 +83,14 @@ export function InfrastructurePage() {
   const handleDeletePredio = (id: number) => {
     setError(null);
     const res = deletePredio(id);
-    if (!res.ok) setError(res.error);
+    if (!res.ok) {
+      setError(res.error);
+      return;
+    }
+    if (editingPredioId === id) {
+      setEditingPredioId(null);
+      setPredioNome('');
+    }
   };
 
   const handleSaveLocal = (event: FormEvent) => {
@@ -86,7 +113,14 @@ export function InfrastructurePage() {
   const handleDeleteLocal = (id: number) => {
     setError(null);
     const res = deleteLocal(id);
-    if (!res.ok) setError(res.error);
+    if (!res.ok) {
+      setError(res.error);
+      return;
+    }
+    if (editingLocalId === id) {
+      setEditingLocalId(null);
+      setLocalNome('');
+    }
   };
 
   const handleSaveObjeto = (event: FormEvent) => {
@@ -105,10 +139,15 @@ export function InfrastructurePage() {
   const handleDeleteObjeto = (id: number) => {
     setError(null);
     const res = deleteObjeto(id);
-    if (!res.ok) setError(res.error);
+    if (!res.ok) {
+      setError(res.error);
+      return;
+    }
+    if (editingObjetoId === id) {
+      setEditingObjetoId(null);
+      setObjetoNome('');
+    }
   };
-
-  const responsaveis = db.users.filter((u) => u.nivel >= 8);
 
   return (
     <div className="space-y-6">

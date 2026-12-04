@@ -144,9 +144,8 @@ export function OdeskProvider({ children }: { children: ReactNode }) {
     const seed = resetStoredDatabase();
     setDb(seed);
     if (sessionUserId && !seed.users.some((u) => u.id === sessionUserId)) {
-      const fallback = seed.users[0]?.id ?? null;
-      saveSessionUserId(fallback);
-      setSessionUserId(fallback);
+      saveSessionUserId(null);
+      setSessionUserId(null);
     }
     pushToast('Dados de demonstração restaurados.', 'info');
   }, [pushToast, sessionUserId]);
